@@ -25,7 +25,6 @@ const API = {
         use: 'The first step for a new user. The password is stored only as a hash and is never sent back.',
         body: () => ({ name: pick(['Asha Rao', 'Rahul Sen', 'Meera Das']), email: `user-${shortId()}@example.com`, password: `pass-${shortId()}` }),
         fields: [['name', 'required', 'Up to 100 characters'], ['email', 'required', 'Must not be in use already'], ['password', 'required', 'At least 8 characters']],
-        note: 'Use made-up details. This is a public demo.',
         remember: (answer, sent) => { Object.assign(state, { email: sent.email, password: sent.password }); delete state.token; delete state.taskId; } },
       { id: 'login', method: 'POST', path: '/auth/login', title: 'Log in',
         use: 'Swaps the email and password for a token that lasts 30 days, so the app does not ask again each time it opens.',
