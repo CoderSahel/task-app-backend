@@ -30,7 +30,7 @@ All settings are environment variables, and all are optional.
 
 | Variable | Purpose | Default |
 |---|---|---|
-| `DATABASE_URL` | PostgreSQL address | In-memory database, wiped on restart |
+| `DATABASE_URL` | PostgreSQL address | Temporary database, wiped on restart |
 | `JWT_SECRET` | Signs logins, at least 32 characters | Random at each start |
 | `CORS_ALLOWED_ORIGINS` | Websites allowed to call the API, comma-separated | `http://localhost:3000` |
 | `PORT` | Server port | `8000` |

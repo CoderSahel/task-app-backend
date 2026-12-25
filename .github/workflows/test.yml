@@ -16,3 +16,19 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm test
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t api .
+      - name: Start with the memory limit of the free host
+        run: docker run -d --name api --memory 512m --memory-swap 512m -p 8000:8000 api
+      - name: Sign up and log in
+        run: |
+          curl -sf --retry 30 --retry-delay 1 --retry-all-errors localhost:8000
+          account='"email":"ci@example.com","password":"password-1"'
+          curl -sf -H 'Content-Type: application/json' -d "{\"name\":\"CI\",$account}" localhost:8000/auth/signup
+          curl -sf -o /dev/null -H 'Content-Type: application/json' -d "{$account}" localhost:8000/auth/login
+          docker stats --no-stream api
+      - if: failure()
+        run: docker logs api
