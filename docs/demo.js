@@ -83,3 +83,6 @@ syncButton.addEventListener('click', async () => {
     syncButton.disabled = false;
   }
 });
+
+// The free server sleeps when nobody uses it, so wake it as soon as the page opens.
+fetch(host).catch(() => {});
