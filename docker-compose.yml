@@ -1,28 +1,29 @@
+# For local use. Set POSTGRES_PASSWORD and JWT_SECRET in a .env file for anything else.
 services:
   backend:
-    build:
-      context: ./
-    ports: 
+    build: .
+    restart: on-failure
+    ports:
       - "8000:8000"
     environment:
-      - PORT=8000
-      - DATABASE_URL=postgresql://postgres:test123@db:5432/mydb1
+      PORT: 8000
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD:-localonly}@db:5432/mydb
+      JWT_SECRET: ${JWT_SECRET:-}
     depends_on:
-      - db
-    volumes:
-      - ./:/app
-      - /app/node_modules
+      db:
+        condition: service_healthy
 
   db:
     image: postgres:15
-    container_name: postgres_container
     restart: always
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: test123
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-localonly}
       POSTGRES_DB: mydb
-    ports:
-      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d mydb"]
+      interval: 3s
+      retries: 20
     volumes:
       - postgres_data:/var/lib/postgresql/data
 

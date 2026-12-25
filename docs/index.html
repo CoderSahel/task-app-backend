@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Task App Backend</title>
+<meta name="description" content="A REST API for a to-do app that keeps working offline, built with TypeScript, Express and PostgreSQL.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%233347b8'/%3E%3Cpath d='M9 17l5 5 10-12' fill='none' stroke='white' stroke-width='3.5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap top">
+  <strong>Task App Backend</strong>
+  <nav><a href="#try">Try it</a><a href="#how">How sync works</a><a href="https://github.com/CoderSahel/task-app-backend">Code</a></nav>
+</header>
+<main>
+  <section class="wrap">
+    <h1>Write tasks offline. Sync them once, or five times.</h1>
+    <p class="lead">This is the REST API behind <a href="https://github.com/CoderSahel/Task-app">Task-app</a>, a Flutter to-do app. It stores accounts and tasks, and accepts tasks made without a connection without creating duplicates.</p>
+  </section>
+
+  <section class="band" id="try">
+    <div class="wrap">
+      <h2>Try the sync</h2>
+      <p>Add tasks to the "phone", then sync. Sync again and nothing is duplicated. It uses a throwaway account on the live API.</p>
+      <div class="board">
+        <div class="column">
+          <h3>On the phone</h3>
+          <form id="add">
+            <label for="title">Task</label>
+            <div class="row"><input id="title" required maxlength="80" value="Buy train tickets" autocomplete="off"><button>Add</button></div>
+          </form>
+          <ul id="phone"></ul>
+        </div>
+        <div class="column">
+          <h3>On the server</h3>
+          <button id="sync" disabled>Sync</button>
+          <p id="status" role="status">Add a task first.</p>
+          <ul id="server"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="how">
+    <h2>How sync works</h2>
+    <ol>
+      <li><strong>The phone makes the id.</strong> Each offline task gets a unique id before the server has seen it.</li>
+      <li><strong>The phone sends its list.</strong> When it is back online it calls <code>POST /tasks/sync</code>.</li>
+      <li><strong>The server saves or updates.</strong> A new id is saved. A known id is updated, unless the server has a newer copy.</li>
+      <li><strong>Ownership is checked.</strong> The owner comes from the login, so nobody can change another person's task.</li>
+    </ol>
+  </section>
+
+  <section class="wrap">
+    <h2>What it is built with</h2>
+    <dl>
+      <div><dt>TypeScript and Express 5</dt><dd>The routes for accounts, tasks and sync.</dd></div>
+      <div><dt>PostgreSQL and Drizzle</dt><dd>Typed queries, with tables created by migrations at startup.</dd></div>
+      <div><dt>Zod</dt><dd>Checks every request before it reaches the database.</dd></div>
+      <div><dt>JWT and bcrypt</dt><dd>Logins last 30 days, and passwords are stored only as hashes.</dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap">
+    <h2>Run it yourself</h2>
+    <p>You need Node.js 20 or newer. It starts with an in-memory PostgreSQL, so there is nothing else to install.</p>
+<pre tabindex="0"><code>git clone https://github.com/CoderSahel/task-app-backend.git
+cd task-app-backend
+npm install
+npm run dev</code></pre>
+    <p>The <a href="https://github.com/CoderSahel/task-app-backend#readme">README</a> lists every endpoint and setting.</p>
+  </section>
+
+  <section class="wrap">
+    <h2>Current limits</h2>
+    <ul>
+      <li>There is no password reset and no limit on login attempts.</li>
+      <li>Deleting a task offline is not synced.</li>
+      <li>The live API is a demo. Its data is wiped on every restart.</li>
+    </ul>
+  </section>
+</main>
+<footer class="wrap">Built by <a href="https://github.com/CoderSahel">Sahel Bej</a></footer>
+<script src="demo.js"></script>
+</body>
+</html>
