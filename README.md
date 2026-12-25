@@ -2,7 +2,7 @@
 
 The REST API behind [Task-app](https://github.com/CoderSahel/Task-app), a Flutter to-do app that keeps working offline. It handles accounts, tasks, and syncing tasks that were made without a connection.
 
-- **Project website:** https://codersahel.github.io/task-app-backend/
+- **Project website, with an API console:** https://codersahel.github.io/task-app-backend/
 - **Live API:** https://task-app-api-sahel.onrender.com
 
 The live API is a demo on a free host. It sleeps when idle, so the first request can take a minute or more. Its data is wiped on every restart, so don't put real information in it.

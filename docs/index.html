@@ -6,39 +6,48 @@
 <title>Task App Backend</title>
 <meta name="description" content="A REST API for a to-do app that keeps working offline, built with TypeScript, Express and PostgreSQL.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%233347b8'/%3E%3Cpath d='M9 17l5 5 10-12' fill='none' stroke='white' stroke-width='3.5'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <header class="wrap top">
   <strong>Task App Backend</strong>
-  <nav><a href="#try">Try it</a><a href="#how">How sync works</a><a href="https://github.com/CoderSahel/task-app-backend">Code</a></nav>
+  <nav><a href="#try">API console</a><a href="#how">How sync works</a><a href="https://github.com/CoderSahel/task-app-backend">Code</a></nav>
 </header>
 <main>
-  <section class="wrap">
-    <h1>Write tasks offline. Sync them once, or five times.</h1>
-    <p class="lead">This is the REST API behind <a href="https://github.com/CoderSahel/Task-app">Task-app</a>, a Flutter to-do app. It stores accounts and tasks, and accepts tasks made without a connection without creating duplicates.</p>
+  <section class="wrap intro">
+    <h1>Task App API</h1>
+    <p class="lead">The backend for <a href="https://github.com/CoderSahel/Task-app">Task-app</a>, a Flutter to-do app. It handles accounts and tasks, and accepts tasks made offline without creating duplicates. Built with TypeScript, Express and PostgreSQL.</p>
   </section>
 
-  <section class="band" id="try">
-    <div class="wrap">
-      <h2>Try the sync</h2>
-      <p>Add tasks to the "phone", then sync. Sync again and nothing is duplicated. It uses a throwaway account on the live API.</p>
-      <div class="board">
-        <div class="column">
-          <h3>On the phone</h3>
-          <form id="add">
-            <label for="title">Task</label>
-            <div class="row"><input id="title" required maxlength="80" value="Buy train tickets" autocomplete="off"><button>Add</button></div>
-          </form>
-          <ul id="phone"></ul>
+  <section class="wrap console" id="try">
+    <div class="console-head">
+      <h2>API console</h2>
+      <p id="server" class="server" role="status">Connecting to the live server…</p>
+    </div>
+    <p>Pick an endpoint, generate its JSON, change anything you like, and send it to the live API. To start: <strong>Create an account → Log in → Add a task → List my tasks → Sync offline tasks.</strong></p>
+    <div class="columns">
+      <nav id="endpoints" aria-label="Endpoints"></nav>
+      <form id="request" novalidate>
+        <h3 id="title"></h3>
+        <p class="line"><span id="method" class="method"></span> <code id="url"></code></p>
+        <p><strong>Use case:</strong> <span id="use"></span></p>
+        <p id="note" class="note"></p>
+        <p id="needs" class="needs" role="status"></p>
+        <div id="params"></div>
+        <label id="token-row">Login token, filled in when you log in<input id="token" autocomplete="off" spellcheck="false"></label>
+        <div id="body-area">
+          <div class="bar"><label for="body">JSON body</label><button type="button" id="generate" class="secondary">Generate JSON</button></div>
+          <textarea id="body" rows="9" spellcheck="false" autocapitalize="off"></textarea>
         </div>
-        <div class="column">
-          <h3>On the server</h3>
-          <button id="sync" disabled>Sync</button>
-          <p id="status" role="status">Add a task first.</p>
-          <ul id="server"></ul>
-        </div>
-      </div>
+        <details id="fields-area"><summary>What each field means</summary>
+          <div class="scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">Needed</th><th scope="col">Meaning</th></tr></thead><tbody id="fields"></tbody></table></div>
+        </details>
+        <div class="bar actions"><button id="send" class="button">Send request</button><button type="button" id="copy" class="secondary">Copy as curl</button></div>
+        <h3>Response</h3>
+        <p id="status" role="status"></p>
+        <a id="download" class="button" hidden></a>
+        <pre id="response" tabindex="0" hidden></pre>
+      </form>
     </div>
   </section>
 
@@ -82,6 +91,8 @@ npm run dev</code></pre>
   </section>
 </main>
 <footer class="wrap">Built by <a href="https://github.com/CoderSahel">Sahel Bej</a></footer>
-<script src="demo.js?v=2"></script>
+<script src="state.js?v=3"></script>
+<script src="endpoints.js?v=3"></script>
+<script src="console.js?v=3"></script>
 </body>
 </html>
